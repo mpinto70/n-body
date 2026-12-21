@@ -16,7 +16,6 @@ $$
 \end{align}
 $$
 
-
 <img src="assets/images/n-body.svg">
 
 Considering multi-body interaction illustrated in above figure, eq. 3 and eq. 4 become:
@@ -38,4 +37,3 @@ G \frac {m_i m_j} {r_{ij}^2} \mathbf{u}_{ij}, & i \ne j \\
 \mathbf{F}_{ij} & = -\mathbf{F}_{ji} \tag{10}
 \end{align}
 $$
-

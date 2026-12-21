@@ -31,17 +31,11 @@ struct vec3d {
         z /= s;
         return *this;
     }
+
+    friend constexpr bool operator==(const vec3d& u, const vec3d& v) noexcept = default;
 };
 
 static_assert(std::is_standard_layout<vec3d>::value && std::is_trivial<vec3d>::value);
-
-constexpr bool operator==(const vec3d& u, const vec3d& v) noexcept {
-    return u.x == v.x && u.y == v.y && u.z == v.z;
-}
-
-constexpr bool operator!=(const vec3d& u, const vec3d& v) noexcept {
-    return not(u == v);
-}
 
 constexpr vec3d operator-(const vec3d& v) noexcept {
     return vec3d{ -v.x, -v.y, -v.z };

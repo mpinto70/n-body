@@ -47,6 +47,7 @@ m_n    \\
 $$
 
 Using [Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)), eq. 18 becomes
+
 $$
 \underbrace{
 \begin{bmatrix}
@@ -91,15 +92,19 @@ $$
 
 Note that $$\mathbf{Gm}$$ is constant, $$\mathbf{U}=-\mathbf{U}^\mathsf{T}$$, and $$\mathbf{R}=\mathbf{R}^\mathsf{T}$$.
 
-One of the [properties of the Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)#Properties) is
+Let $$\mathbf{D}_{\mathbf{Gm}}$$ be the diagonal matrix with entries $$Gm_j$$. Because $$\mathbf{R}$$ is symmetric, the
+diagonal entry for body $$i$$ is
 
 $$
-\mathbf{x^*}(\mathbf{K} \circ \mathbf{L})\mathbf{y}=\mathrm{tr}(\mathbf{D_x^*KD_yL^\mathsf{T}}) \tag{20}
+(\mathbf{U}\mathbf{D}_{\mathbf{Gm}}\mathbf{R})_{ii}
+= \sum_{j=1}^{n} \mathbf{U}_{ij} (Gm_j) \mathbf{R}_{ji}
+= \mathbf{a}_i \tag{20}
 $$
 
-If we have $$\mathbf{x^*}=\mathbf{1}$$, then $$\mathbf{D_x^*}=\mathbf{I}$$, eq. 20 becomes
+Extracting the diagonal gives the same per-body accelerations as eq. 19. Taking the trace instead would sum those
+accelerations.
 
 $$
-\mathbf{A}=\mathrm{tr}(\mathbf{UD_{Gm}R})                                                   \tag{21}
+\mathbf{A} = \operatorname{diag}(\mathbf{U}\mathbf{D}_{\mathbf{Gm}}\mathbf{R}) \tag{21}
 $$
 
