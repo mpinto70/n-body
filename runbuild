@@ -41,7 +41,7 @@ elif [[ "$1" = "test" ]]; then
     _do_build
     shift
     echo "Testing... "
-    for test in `ls test/bin/*`
+    for test in `ls ./build/test/bin/*`
     do
         $test "$@"
         _check "$test"

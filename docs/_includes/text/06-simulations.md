@@ -1,10 +1,11 @@
 ## Simulations
 
-To compare the effects of timesteps of 2 and 20 seconds, run these 300-year simulations of the inner solar system:
+With CMake's build directory at `build/`, run these 300-year simulations of the inner solar system from the repository
+root to compare timesteps of 2 and 20 seconds:
 
 ```shell
-bin/exe files/inner-solar-system 300 2 >/tmp/solar-system.2.out
-bin/exe files/inner-solar-system 300 20 >/tmp/solar-system.20.out
+./build/src/main/exe files/inner-solar-system 300 2 >/tmp/solar-system.2.out
+./build/src/main/exe files/inner-solar-system 300 20 >/tmp/solar-system.20.out
 ```
 
 Generate the corresponding plots with:
