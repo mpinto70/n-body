@@ -31,17 +31,11 @@ struct vec3d {
         z /= s;
         return *this;
     }
+
+    friend constexpr bool operator==(const vec3d& u, const vec3d& v) noexcept = default;
 };
 
-static_assert(std::is_pod<vec3d>::value);
-
-constexpr bool operator==(const vec3d& u, const vec3d& v) noexcept {
-    return u.x == v.x && u.y == v.y && u.z == v.z;
-}
-
-constexpr bool operator!=(const vec3d& u, const vec3d& v) noexcept {
-    return not(u == v);
-}
+static_assert(std::is_standard_layout<vec3d>::value && std::is_trivial<vec3d>::value);
 
 constexpr vec3d operator-(const vec3d& v) noexcept {
     return vec3d{ -v.x, -v.y, -v.z };
@@ -72,9 +66,7 @@ constexpr double dot(const vec3d& u, const vec3d& v) noexcept {
 }
 
 constexpr vec3d cross(const vec3d& u, const vec3d& v) noexcept {
-    return { u.y * v.z - u.z * v.y,
-        u.z * v.x - u.x * v.z,
-        u.x * v.y - u.y * v.x };
+    return { u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x };
 }
 
 constexpr double size_square(const vec3d& v) noexcept {
@@ -88,4 +80,4 @@ inline double size(const vec3d& v) noexcept {
 inline vec3d unity(const vec3d& v) noexcept {
     return v / size(v);
 }
-}
+} // namespace geometry

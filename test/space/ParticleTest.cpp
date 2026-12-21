@@ -1,5 +1,5 @@
-#include "space/Particle.h"
 #include "geometry/vec3d.h"
+#include "space/Particle.h"
 
 #include <gtest/gtest.h>
 
@@ -59,4 +59,4 @@ TEST(Particle, move_manual_calculation) {
     EXPECT_EQ(p.position(), s0 + delta_s);
     EXPECT_EQ(p.velocity(), v0 + delta_v);
 }
-}
+} // namespace space

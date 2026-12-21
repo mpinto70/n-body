@@ -8,15 +8,15 @@ $$
 F = G \frac{m_1 m_2}{r^2} \tag{1}
 $$
 
-where $$F$$ is the gravitational force of two bodies; $$r$$ is the distance between them and $$G$$ is the [gravitational
-constant](https://en.wikipedia.org/wiki/Gravitational_constant): $$G = 6.67430 \times 10^{-11}
-\frac{\mathrm{m}^3}{\mathrm{kg}\cdot\mathrm{s}^2}$$. The gravitational force is the same in both bodies and point from
-one body to the other.
+where $$F$$ is the gravitational force of two bodies; $$r$$ is the distance between them and $$G$$ is the
+[gravitational constant](https://en.wikipedia.org/wiki/Gravitational_constant):
+$$G = 6.67430 \times 10^{-11} \frac{\mathrm{m}^3}{\mathrm{kg}\cdot\mathrm{s}^2}$$. The gravitational force is the same
+in both bodies and point from one body to the other.
 
 <img src="assets/images/2-body.svg">
 
-Given the positions of $$p_1$$, $$\mathbf{s}_{1}$$, and $$p_2$$, $$\mathbf{s}_{2}$$, the
-vector pointing from $$p_1$$ to $$p_2$$ is
+Given the positions of $$p_1$$, $$\mathbf{s}_{1}$$, and $$p_2$$, $$\mathbf{s}_{2}$$, the vector pointing from $$p_1$$ to
+$$p_2$$ is
 
 $$\mathbf{r}_{12} = \mathbf{s}_{2} - \mathbf{s}_{1} \tag{2}$$
 

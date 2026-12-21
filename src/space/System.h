@@ -22,4 +22,4 @@ private:
     const std::vector<double> Gm_;
     std::vector<std::vector<geometry::vec3d>> unity_matrix_;
 };
-}
+} // namespace space
