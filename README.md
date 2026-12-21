@@ -4,6 +4,32 @@ Please, visit the [documentation](https://mpinto70.github.io/n-body/)
 
 Inspired by [these articles](https://wordpress.com/read/blogs/158040751/posts/26)
 
+## Preview the documentation locally
+
+The site in `docs/` uses Jekyll. You'll need Ruby, Bundler, Python 3, and a C compiler and Ruby headers for gems with
+native extensions. On Ubuntu with Ruby 3.3, install the build tools and matching headers if they're missing:
+
+```shell
+sudo apt install build-essential ruby3.3-dev
+```
+
+From the repository root, build and serve the site. `BUNDLE_PATH` keeps gem installs in your home directory so Bundler
+doesn't need `sudo`. If your system names the command `bundle3.3`, use that instead of `bundle`.
+
+```shell
+cd docs
+export BUNDLE_PATH="$HOME/.local/share/n-body-docs/gems"
+bundle install
+bundle exec jekyll build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). After editing the docs, rerun `bundle exec jekyll build` from
+`docs/` with the same `BUNDLE_PATH`, then refresh the page.
+
+If Bundler tries to install an obsolete version such as 1.17.3, move the ignored `docs/Gemfile.lock` out of `docs/` as a
+backup and rerun `bundle install` to generate a fresh lockfile.
+
 ## How to get solar system information
 
 According to [this post](https://www.physicsforums.com/threads/current-velocities-of-planets.114165/) you can obtain
