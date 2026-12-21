@@ -120,4 +120,4 @@ TEST(vec3d, unity) {
     EXPECT_EQ(unity(U), U / std::sqrt(194));
     EXPECT_EQ(unity(V), V / std::sqrt(21));
 }
-}
+} // namespace geometry

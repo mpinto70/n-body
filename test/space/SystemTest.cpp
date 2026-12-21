@@ -1,5 +1,5 @@
-#include "space/System.h"
 #include "geometry/vec3d.h"
+#include "space/System.h"
 
 #include <gtest/gtest.h>
 
@@ -28,4 +28,4 @@ TEST(System, creation) {
     EXPECT_EQ(s.particles()[1].velocity(), v2);
     EXPECT_EQ(s.delta_t(), 127.5);
 }
-}
+} // namespace space

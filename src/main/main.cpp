@@ -12,7 +12,7 @@ std::ostream& operator<<(std::ostream& out, const vec3d& v) {
     out << v.x << "," << v.y << "," << v.z;
     return out;
 }
-}
+} // namespace geometry
 
 namespace space {
 std::ostream& operator<<(std::ostream& out, const System& s) {
@@ -22,7 +22,7 @@ std::ostream& operator<<(std::ostream& out, const System& s) {
     }
     return out;
 }
-}
+} // namespace space
 
 namespace {
 size_t day = 0;
@@ -36,7 +36,7 @@ void simulate(space::System& s, size_t years, size_t print_interval) {
                 print_day = print_interval;
             }
             double t = 0;
-            while (t < 3600 * 24) {
+            while (t < 3'600 * 24) {
                 s.step();
                 t += s.delta_t();
             }
@@ -48,12 +48,16 @@ void simulate(space::System& s, size_t years, size_t print_interval) {
 }
 
 std::string& ltrim(std::string& s) {
-    s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](auto c) { return not std::isspace(c); }));
+    s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](auto c) {
+                return not std::isspace(c);
+            }));
     return s;
 }
 
 std::string& rtrim(std::string& s) {
-    s.erase(std::find_if(s.rbegin(), s.rend(), [](auto c) { return not std::isspace(c); }).base(), s.end());
+    s.erase(
+          std::find_if(s.rbegin(), s.rend(), [](auto c) { return not std::isspace(c); }).base(),
+          s.end());
     return s;
 }
 
@@ -75,8 +79,9 @@ std::vector<std::string> split(std::string line, char separator) {
     while (not ltrim(line).empty()) {
         auto pos = find(line.begin(), line.end(), separator);
         tokens.emplace_back(line.begin(), pos);
-        if (pos != line.end())
+        if (pos != line.end()) {
             ++pos;
+        }
         line.erase(line.begin(), pos);
     }
     return tokens;
@@ -84,8 +89,9 @@ std::vector<std::string> split(std::string line, char separator) {
 
 geometry::vec3d to_vec3d(const std::string& token) {
     const std::vector<std::string> coordinates = split(token, ',');
-    if (coordinates.size() != 3)
+    if (coordinates.size() != 3) {
         throw std::invalid_argument("Invalid vec 3d specification: " + token);
+    }
 
     const auto x = std::stod(coordinates[0]);
     const auto y = std::stod(coordinates[1]);
@@ -93,11 +99,12 @@ geometry::vec3d to_vec3d(const std::string& token) {
 
     return { x, y, z };
 }
-}
+} // namespace
 
 int main(int argc, char* argv[]) {
     if (argc != 4) {
-        std::cerr << "Usage: " << argv[0] << " <configuration file> <years of observation> <delta t in seconds>\n";
+        std::cerr << "Usage: " << argv[0]
+                  << " <configuration file> <years of observation> <delta t in seconds>\n";
         return -1;
     }
 
@@ -120,8 +127,9 @@ int main(int argc, char* argv[]) {
             ++line_number;
             trim(remove_comment(line));
 
-            if (line.empty())
+            if (line.empty()) {
                 continue;
+            }
 
             const auto columns = split(line, '|');
             if (columns.size() != 4) {

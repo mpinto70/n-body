@@ -11,12 +11,14 @@ constexpr double G = 6.67430e-11;
 std::vector<double> create_Gm(const std::vector<Particle>& particles) {
     // calculate Gm from eq. 19
     std::vector<double> res(particles.size());
-    std::transform(particles.begin(), particles.end(), res.begin(), [](const Particle& p) { return G * p.mass(); });
+    std::transform(particles.begin(), particles.end(), res.begin(), [](const Particle& p) {
+        return G * p.mass();
+    });
     return res;
 }
 
 constexpr geometry::vec3d ZERO{ 0, 0, 0 };
-}
+} // namespace
 
 System::System(std::vector<Particle> particles, double delta_t)
       : particles_(std::move(particles)),
@@ -52,4 +54,4 @@ void System::step() {
         particles_[i].move(delta_t_, a_i);
     }
 }
-}
+} // namespace space

@@ -23,4 +23,4 @@ private:
     geometry::vec3d position_;
     geometry::vec3d velocity_;
 };
-}
+} // namespace space
