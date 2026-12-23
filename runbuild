@@ -55,8 +55,10 @@ elif [[ "$1" = "ctest" ]]; then
     cd ..
 elif [[ "$1" = "demo" ]]; then
     _do_build
-    ./bin/exe ./files/solar-system > /tmp/orbit.data 1200 300
-    gnuplot -persist -c files/solar-system.gnuplot /tmp/orbit.data
+    years=1200
+    delta_t=300
+    ./build/src/main/exe ./files/solar-system "$years" "$delta_t" > /tmp/orbit.data
+    gnuplot -persist -c files/solar-system.gnuplot /tmp/orbit.data "$years" "$delta_t"
     rm -f /tmp/orbit.data
 elif [[ "$1" = "check" ]]; then
     _do_build

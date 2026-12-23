@@ -1,6 +1,7 @@
 set datafile separator ','
 set key off
 set autoscale xy
+set title sprintf("Simulation of %s years with {/Symbol D}t = %ss", ARG2, ARG3)
 
 splot ARG1 \
        every 30 using  ($8-$2): ($9-$3):($10-$4) with dots, \
