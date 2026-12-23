@@ -3,6 +3,7 @@
 /// The configuration lists one body per line as name | mass | x,y,z | vx,vy,vz.
 /// Mass, position, and velocity are in kg, m, and m/s respectively. Blank lines and
 /// comments beginning with '#' are ignored.
+/// Simulation output begins with a CSV row containing years and timestep in seconds.
 
 #include "geometry/vec3d.h"
 #include "space/Particle.h"
@@ -10,8 +11,10 @@
 
 #include <algorithm>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <istream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -44,6 +47,11 @@ size_t day = 0;
 void simulate(space::System& s, size_t years, size_t print_interval) {
     constexpr size_t days = 366;
     size_t print_day = print_interval;
+    const auto snapshot_precision = std::cout.precision();
+    std::cout << years << ',' << std::setprecision(std::numeric_limits<double>::max_digits10)
+              << s.delta_t() << '\n';
+    std::cout.precision(snapshot_precision);
+
     for (size_t year = 0; year < years; ++year) {
         for (size_t d = 0; d < days; ++d, ++day) {
             if (--print_day == 0) {
