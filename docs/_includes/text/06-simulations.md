@@ -11,14 +11,16 @@ root to compare timesteps of 2 and 20 seconds:
 Generate the corresponding plots with:
 
 ```shell
-gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.2.out 300 2
-gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.20.out 300 20
+gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.2.out
+gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.20.out
 ```
 
-The `gnuplot` script takes the data file, duration in years, and timestep in seconds, in the same order as the
-simulator's configuration file, duration, and timestep. The duration and timestep only set the plot title. The archived
-plot labeled 20 seconds may have used a 10-second timestep: the original instructions listed `10` for the simulation and
-`20` for the plot label.
+Both plotting scripts take only the data file. They read the duration in years and timestep in seconds from its first
+CSV row (for example, `300,2`) for the title and plot the remaining trajectory rows. Regenerate older data files that
+lack this row before plotting them with these scripts.
+
+The archived plot labeled 20 seconds may have used a 10-second timestep: the original instructions listed `10` for the
+simulation and `20` for the plot label.
 
 <img src="assets/images/solar-system.2.out.png">
 
