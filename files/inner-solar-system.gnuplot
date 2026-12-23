@@ -5,7 +5,7 @@ set terminal png size 2000,2000
 img_output = sprintf("%s.png", ARG1)
 set output img_output
 
-graph_title=sprintf("Simulation of 300 years with {/Symbol D}t = %ss", ARG2)
+graph_title=sprintf("Simulation of %s years with {/Symbol D}t = %ss", ARG2, ARG3)
 set title font "Arial,24"
 set title graph_title
 
