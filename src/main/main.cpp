@@ -11,7 +11,9 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <istream>
 #include <stdexcept>
+#include <string>
 
 namespace geometry {
 std::ostream& operator<<(std::ostream& out, const vec3d& v) {
@@ -115,6 +117,40 @@ geometry::vec3d to_vec3d(const std::string& token) {
 
     return { x, y, z };
 }
+
+/// Parse particles in input order, adding line context to configuration errors.
+std::vector<space::Particle> parse_configuration(std::istream& input) {
+    std::vector<space::Particle> particles;
+    std::string line;
+    int line_number = 0;
+    try {
+        while (std::getline(input, line)) {
+            ++line_number;
+            trim(remove_comment(line));
+
+            if (line.empty()) {
+                continue;
+            }
+
+            const auto columns = split(line, '|');
+            if (columns.size() != 4) {
+                throw std::invalid_argument("Invalid line");
+            }
+
+            const auto body_name = trim_copy(columns[0]);
+            const auto body_mass = std::stod(columns[1]);
+            const auto body_position = to_vec3d(columns[2]);
+            const auto body_velocity = to_vec3d(columns[3]);
+
+            particles.emplace_back(body_name, body_mass, body_position, body_velocity);
+        }
+    } catch (const std::exception& e) {
+        throw std::runtime_error(
+              std::string(e.what()) + " [at line " + std::to_string(line_number) + "]: [" + line
+              + "]");
+    }
+    return particles;
+}
 } // namespace
 
 /// Read a configuration path, an observation period in years, and a time step in seconds.
@@ -137,40 +173,18 @@ int main(int argc, char* argv[]) {
 
     std::cerr << "Reading configuration from " << config_file_name << "\n";
 
-    std::vector<space::Particle> particles;
-    std::string line;
-    int line_number = 0;
     try {
-        while (std::getline(config_file, line)) {
-            ++line_number;
-            trim(remove_comment(line));
+        const auto particles = parse_configuration(config_file);
 
-            if (line.empty()) {
-                continue;
-            }
+        std::cerr << "Starting the simulation\n";
 
-            const auto columns = split(line, '|');
-            if (columns.size() != 4) {
-                throw std::invalid_argument("Invalid line");
-            }
+        space::System s(particles, delta_t);
 
-            const auto body_name = trim_copy(columns[0]);
-            const auto body_mass = std::stod(columns[1]);
-            const auto body_position = to_vec3d(columns[2]);
-            const auto body_velocity = to_vec3d(columns[3]);
-
-            particles.emplace_back(body_name, body_mass, body_position, body_velocity);
-        }
+        constexpr size_t print_interval = 1;
+        std::cerr << "Monitoring period of " << years << " years\n";
+        simulate(s, years, print_interval);
     } catch (const std::exception& e) {
-        std::cerr << e.what() << " [at line " << line_number << "]: [" << line << "]\n";
+        std::cerr << e.what() << '\n';
         return -3;
     }
-
-    std::cerr << "Starting the simulation\n";
-
-    space::System s(particles, delta_t);
-
-    constexpr size_t print_interval = 1;
-    std::cerr << "Monitoring period of " << years << " years\n";
-    simulate(s, years, print_interval);
 }
