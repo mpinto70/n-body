@@ -1,3 +1,9 @@
+/// @file
+/// Command-line driver for the Newtonian n-body simulation.
+/// The configuration lists one body per line as name | mass | x,y,z | vx,vy,vz.
+/// Mass, position, and velocity are in kg, m, and m/s respectively. Blank lines and
+/// comments beginning with '#' are ignored.
+
 #include "geometry/vec3d.h"
 #include "space/Particle.h"
 #include "space/System.h"
@@ -15,6 +21,7 @@ std::ostream& operator<<(std::ostream& out, const vec3d& v) {
 } // namespace geometry
 
 namespace space {
+/// Write each particle's position and velocity in input order, omitting names and masses.
 std::ostream& operator<<(std::ostream& out, const System& s) {
     for (const auto& particle : s.particles()) {
         out << particle.position() << " , ";
@@ -25,7 +32,13 @@ std::ostream& operator<<(std::ostream& out, const System& s) {
 } // namespace space
 
 namespace {
+// Elapsed simulation days, retained across calls to simulate().
 size_t day = 0;
+
+/// Run 366 simulation days per year, writing snapshots to stdout and progress to stderr.
+/// Snapshots are written before advancing each scheduled day and once more at the end.
+/// Each day takes whole system steps until at least 24 hours of simulated time have elapsed.
+/// @param print_interval Number of days between scheduled snapshots; must be positive.
 void simulate(space::System& s, size_t years, size_t print_interval) {
     constexpr size_t days = 366;
     size_t print_day = print_interval;
@@ -74,6 +87,8 @@ std::string& remove_comment(std::string& s) {
     return s;
 }
 
+/// Split on separator, trimming leading whitespace from each field and omitting a trailing
+/// empty field.
 std::vector<std::string> split(std::string line, char separator) {
     std::vector<std::string> tokens;
     while (not ltrim(line).empty()) {
@@ -87,6 +102,7 @@ std::vector<std::string> split(std::string line, char separator) {
     return tokens;
 }
 
+/// Parse three comma-separated coordinates, throwing if the field count or conversion fails.
 geometry::vec3d to_vec3d(const std::string& token) {
     const std::vector<std::string> coordinates = split(token, ',');
     if (coordinates.size() != 3) {
@@ -101,6 +117,8 @@ geometry::vec3d to_vec3d(const std::string& token) {
 }
 } // namespace
 
+/// Read a configuration path, an observation period in years, and a time step in seconds.
+/// The time step must be positive and finite so the simulation can advance.
 int main(int argc, char* argv[]) {
     if (argc != 4) {
         std::cerr << "Usage: " << argv[0]
