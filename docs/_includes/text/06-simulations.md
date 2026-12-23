@@ -15,8 +15,9 @@ gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.2.out 2
 gnuplot -c files/inner-solar-system.gnuplot /tmp/solar-system.20.out 20
 ```
 
-The archived plots are labeled 2 and 20 seconds. An earlier version of this page listed 10 seconds in the second
-simulation command, so the label alone does not verify which timestep produced that plot.
+The final `gnuplot` argument sets the timestep label in the title; it does not change the simulation data. The archived
+plot labeled 20 seconds may have used a 10-second timestep: the original instructions listed `10` for the simulation and
+`20` for the plot label.
 
 <img src="assets/images/solar-system.2.out.png">
 
